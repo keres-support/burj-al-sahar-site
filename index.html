@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Burj Al Sahar</title>
+<meta name="description" content="Walk through a fictional 20-storey tower in 3D. Pick any of its 29 homes, step inside, and look around. A concept demo.">
+<meta name="claude:search" content="Interactive website for a fictional 20-storey residential tower. Click any floor to fly through its window and walk around the rooms in 3D, spin a live model of the building, browse 29 homes with floor plans, and see amenities, location, gallery and contact pages. Cinematic real estate website demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15100a">
+<meta property="og:title" content="Burj Al Sahar">
+<meta property="og:description" content="Pick any floor and step inside. A 3D tower tour, concept demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315100a'/%3E%3Cpath d='M9 26V7h5v19M16 26V9h7v17' fill='%23fcebc8'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./media/hero.webp">
+</head>
+<body data-state="loading">
+<header id="top">
+  <nav id="nav-l" aria-label="Main"></nav>
+  <a class="brand" href="#" aria-label="Back to the tower"></a>
+  <nav id="nav-r" aria-label="More"></nav>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><i></i><i></i></button>
+</header>
+<nav id="sheet" aria-label="Menu"></nav>
+
+<main id="stage">
+  <h1 id="home-title" class="sr"></h1>
+  <div id="scene">
+    <img id="hero" src="./media/hero.webp" alt="A slim glass and bronze tower above a golf course at golden hour, with the city skyline behind it" draggable="false">
+    <canvas id="tower3d" aria-hidden="true"></canvas>
+    <img id="sky" alt="" draggable="false">
+    <svg id="floors" viewBox="0 0 1600 900" role="group" aria-label="Homes by floor"></svg>
+    <canvas id="model" aria-label="3D model of the tower. Drag to spin it, scroll to zoom."></canvas>
+    <span id="mtag" aria-hidden="true"></span>
+  </div>
+  <canvas id="room" aria-hidden="true"></canvas>
+  <canvas id="ghost" aria-hidden="true"></canvas>
+  <div id="clips"></div>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="shade" aria-hidden="true"></div>
+
+  <section id="card" aria-live="polite">
+    <div class="top"><strong id="c-id"></strong><div><em id="c-name"></em><span id="c-line" class="cap"></span></div></div>
+    <dl>
+      <div><dt class="cap">Height</dt><dd id="c-height"></dd></div>
+      <div><dt class="cap">Area</dt><dd id="c-area"></dd></div>
+      <div><dt class="cap">View</dt><dd id="c-view"></dd></div>
+      <div><dt class="cap">Price</dt><dd id="c-price"></dd></div>
+    </dl>
+    <button id="enter" type="button"></button>
+    <a id="c-more" href="#residences">Floor plan and details</a>
+  </section>
+  <div id="tools"><button id="spin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span>View in 3D</span></button><button id="dusk" type="button" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg><span>Night</span></button></div>
+  <p id="hint" aria-hidden="true">Drag to spin. Scroll to zoom.</p>
+  <p id="note"></p>
+
+  <div id="welcome" aria-hidden="true"><span>Welcome to</span><b id="w-name"></b><i><u></u></i><span class="sm" id="w-floor"></span></div>
+
+  <div id="bar"><a id="b-home" href="#residences"><b id="b-id"></b><em id="b-name"></em></a><div><a id="b-plan" href="#residences">Floor plan</a><button id="b-out" type="button" aria-label="Back to the tower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+  <button id="next" type="button" tabindex="-1"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path/></svg></span><span class="txt"><small class="cap"></small><em></em></span></button>
+  <div id="where" aria-live="polite"><small class="cap"></small><em></em></div>
+  <div id="dot" aria-hidden="true"></div>
+</main>
+
+<div id="page" tabindex="-1"></div>
+<dialog id="lightbox" aria-label="Picture"><img alt=""><p></p><button type="button" data-d="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<noscript>This tour needs JavaScript to run.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
